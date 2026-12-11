@@ -19,6 +19,7 @@ case "${os}:${arch}" in
   Linux:aarch64|Linux:arm64) artifact='boombox-aarch64-unknown-linux-gnu.tar.gz' ;;
   Darwin:x86_64) fail 'Boombox for macOS runs on Apple silicon Macs' ;;
   Darwin:arm64|Darwin:aarch64) artifact='boombox-aarch64-apple-darwin.tar.gz' ;;
+  MINGW*:*|MSYS*:*|CYGWIN*:*) fail 'Boombox has no native Windows build; use the TypeScript CLI with Node (the @konstantdotcloud/boombox package) or run the Linux build inside WSL' ;;
   *) fail "unsupported platform ${os:-unknown}/${arch:-unknown}" ;;
 esac
 

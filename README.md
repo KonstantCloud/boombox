@@ -46,6 +46,8 @@ Connect each administrator to the appropriate Product account with `boombox logi
 boombox app apply ./application-bundle.json --json
 boombox capabilities publish ./capability-publication.json
 boombox admissions grant <deployment> --account consumer --capability provider/analyze@1.0.0
+# One principal, one route of the deployment's own route profile (for example a scheduler's tick)
+boombox admissions grant-route <deployment> --principal serviceAccount:<name>@<project>.iam.gserviceaccount.com --route <route_id>
 
 # Consumer administrator
 boombox capabilities install provider/analyze@1.0.0
@@ -125,7 +127,7 @@ for every request or run Boombox's hosted kernel locally.
 The installed TypeScript SDK and type declarations are available at the paths
 printed by `boombox paths --json`; the kit needs no npm installation to run its
 own CLI, MCP, validation, or harness. A TypeScript application that imports the
-SDK as a build dependency can pin `@konstantdotcloud/boombox@0.14.13` in its normal
+SDK as a build dependency can pin `@konstantdotcloud/boombox@0.14.11` in its normal
 package manifest and lockfile. That is an application dependency choice, not
 another CLI prerequisite. There is no bundled Go SDK.
 
@@ -175,9 +177,9 @@ The launcher resolves its own runtime without consulting PATH, `NODE_PATH`, or
 
 Linux x86-64 and ARM64 support glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+).
 Debian packages install the complete bundle under `/usr/lib/boombox`.
-macOS runs on Apple silicon. Windows x86-64 uses a zip: extract it,
-retain the complete directory, and add the directory containing `boombox.exe`
-to PATH. Windows ARM64 and Alpine/musl are not offered.
+macOS runs on Apple silicon. Intel Macs and Alpine/musl are not offered.
+Boombox has no native Windows build; use the TypeScript CLI with Node (the
+`@konstantdotcloud/boombox` package) or run the Linux build inside WSL.
 
 Homebrew installs under its managed prefix. Upgrade with
 `brew upgrade konstantcloud/tap/boombox`. For a shell installation, rerun the
@@ -199,7 +201,7 @@ Uninstallation does not delete hosted Products or revoke credentials.
 
 Checksums detect changed bytes relative to the official release; they are not
 independent publisher authentication. These packages do not claim Apple
-notarization, Windows Authenticode, or a signed apt repository.
+notarization or a signed apt repository.
 
 ## Troubleshooting
 
